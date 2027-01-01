@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A2Z DSA Tracker — Striver's Sheet, One Problem at a Time</title>
+  <meta name="description" content="Track your progress through all 402 problems of Striver's A2Z DSA Sheet. Check off problems, solve in focus mode, track streaks, and share your progress." />
+  <meta property="og:title" content="A2Z DSA Tracker — Striver's Sheet" />
+  <meta property="og:description" content="402 problems. One focused step at a time. Track, check off, and share your DSA journey." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="9" stroke="currentColor" stroke-width="2"/><path d="M9 16.5l4.5 4.5L23 11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">A2Z <span>Tracker</span></div>
+          <div class="brand-sub">Striver's DSA Sheet</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-primary" id="btn-share" title="Generate a shareable progress card">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m0-9L6.5 6.5M10 3l3.5 3.5M4 12.5v2.75A1.75 1.75 0 0 0 5.75 17h8.5A1.75 1.75 0 0 0 16 15.25V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Share Progress</span>
+        </button>
+        <button class="icon-btn" id="btn-theme" title="Toggle theme" aria-label="Toggle theme"></button>
+        <button class="icon-btn" id="btn-data" title="Backup / restore progress" aria-label="Backup or restore progress">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><ellipse cx="10" cy="5" rx="6.5" ry="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 5v5c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5V5M3.5 10v5c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-help" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" aria-label="Your progress overview">
+        <div class="hero-main">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse-dot"></span> YOUR DSA JOURNEY</div>
+            <h1>One problem at a time.<br /><span>All the way to A2Z.</span></h1>
+            <p class="hero-desc">The complete 402-problem Striver sheet, in order, with instant checkmarks, focus mode, and progress that stays on your device.</p>
+            <div class="hero-buttons">
+              <button class="btn btn-hero" id="btn-continue">Continue Solving <span aria-hidden="true">→</span></button>
+              <button class="btn btn-ghost" id="btn-browse">Browse All Problems</button>
+            </div>
+          </div>
+          <div class="progress-ring-wrap">
+            <div class="progress-ring" role="img" aria-label="Overall progress">
+              <svg viewBox="0 0 180 180">
+                <circle class="ring-bg" cx="90" cy="90" r="74"></circle>
+                <circle class="ring-fill" id="ring-fill" cx="90" cy="90" r="74"></circle>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-pct" id="hero-pct">0%</div>
+                <div class="ring-label" id="hero-count">0 / 402</div>
+              </div>
+            </div>
+            <div class="daily-goal" id="daily-goal-box"></div>
+          </div>
+        </div>
+        <div class="stat-grid" id="stat-grid"></div>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button class="tab active" role="tab" aria-selected="true" data-view="solve" id="tab-solve">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.7"/><path d="M6.8 10.2l2.2 2.2 4.2-4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Solve Next
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-view="sheet" id="tab-sheet">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          Full Sheet
+          <span class="tab-count" id="tab-count">402</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-view="progress" id="tab-progress">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16V9m6 7V4m6 12v-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          Analytics
+        </button>
+      </nav>
+
+      <!-- SOLVE VIEW -->
+      <section class="view active" id="view-solve" role="tabpanel" aria-labelledby="tab-solve">
+        <div id="focus-container"></div>
+      </section>
+
+      <!-- SHEET VIEW -->
+      <section class="view" id="view-sheet" role="tabpanel" aria-labelledby="tab-sheet">
+        <div class="toolbar card">
+          <div class="search-wrap">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.7"/><path d="M13.3 13.3L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input type="search" id="search-input" placeholder="Search problems, topics, modules…  (press /)" autocomplete="off" />
+          </div>
+          <div class="filter-row">
+            <select id="filter-module" aria-label="Filter by module"><option value="">All modules</option></select>
+            <select id="filter-difficulty" aria-label="Filter by difficulty">
+              <option value="">All difficulties</option>
+              <option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option>
+            </select>
+            <select id="filter-status" aria-label="Filter by status">
+              <option value="">All status</option>
+              <option value="unsolved">Unsolved</option><option value="solved">Solved</option><option value="starred">Starred for revision</option><option value="notes">Has notes</option>
+            </select>
+            <select id="filter-platform" aria-label="Filter by platform">
+              <option value="">All platforms</option>
+              <option value="leetcode">LeetCode</option><option value="gfg">GeeksforGeeks</option><option value="takeuforward">takeUforward</option>
+            </select>
+            <select id="filter-tier" aria-label="Filter by tier">
+              <option value="">All tiers</option>
+              <option value="basic">Basic</option><option value="core">Core</option><option value="pro">Pro</option>
+            </select>
+            <button class="btn btn-subtle" id="btn-clear-filters">Reset</button>
+          </div>
+          <div class="quick-chips">
+            <span class="chips-label">Quick:</span>
+            <button class="chip" data-quick="leetcode">LeetCode only</button>
+            <button class="chip" data-quick="unsolved">Unsolved only</button>
+            <button class="chip" data-quick="starred">Needs revision</button>
+            <button class="chip" data-quick="next">Jump to next unsolved</button>
+          </div>
+        </div>
+        <div class="results-bar">
+          <span id="results-meta"></span>
+          <div class="results-actions">
+            <button class="text-btn" id="btn-collapse-all">Collapse all</button>
+            <button class="text-btn" id="btn-expand-all">Expand all</button>
+          </div>
+        </div>
+        <div id="sheet-container"></div>
+      </section>
+
+      <!-- ANALYTICS VIEW -->
+      <section class="view" id="view-progress" role="tabpanel" aria-labelledby="tab-progress">
+        <div id="analytics-container"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>A2Z DSA Tracker</strong> — an independent, free progress tracker for
+        <a href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet" target="_blank" rel="noopener noreferrer">Striver's A2Z DSA Sheet</a> by Raj Vikramaditya (takeUforward).
+      </div>
+      <div class="footer-credit">Built by <strong>Anand R Arkasali</strong> · fellow SWE</div>
+      <div class="footer-note">Your progress is saved privately in your browser. No account, no server, no tracking.</div>
+    </footer>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
